@@ -35,8 +35,8 @@ public final class UsbBulkTransferBenchmark {
     if ((endpoint.getDirection() & UsbConstants.USB_DIR_IN) == 0) {
       throw new IllegalArgumentException("endpoint must be bulk-IN");
     }
-    if (transferSizeBytes <= 0 || durationMs <= 0 || transferTimeoutMs <= 0 || warmupTransfers < 0) {
-      throw new IllegalArgumentException("sizes and timeouts must be positive; warmup must be non-negative");
+    if (transferSizeBytes <= 0 || transferSizeBytes > 16384 || durationMs <= 0 || transferTimeoutMs <= 0 || warmupTransfers < 0) {
+      throw new IllegalArgumentException("transfer size must be 1..16384 bytes; duration and timeout must be positive; warmup must be non-negative");
     }
 
     byte[] buffer = new byte[transferSizeBytes];
